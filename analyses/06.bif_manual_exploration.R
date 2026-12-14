@@ -18,8 +18,8 @@
 
 ## 1. First you chose the parameters you want MANUALLY
 
-chosenP <- "PB" 
-chosenN <- "HV"
+chosenP <- "HV" 
+chosenN <- "PB"
 ipProp <- 0.1  ##or 0.9
 inProp <- 0.1  ## or 0.9
 #phiP <- 0.2
@@ -44,6 +44,7 @@ debif_function(chosen_P= chosenP, chosen_N = chosenN, ip_prop = ipProp, in_prop 
 
 #############run until here and do all the analysis in debif
 
+##then stop everything and save the curves
 ##then run this to dave you aranal
 
 

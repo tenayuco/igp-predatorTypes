@@ -29,7 +29,7 @@ igp_model_PBPB <- function (t, state, parms) {##includes PB, LB as predators and
 }
 
 
-igp_model_PBHV <- function (t, state, parms) {##includes PB, LB as predators, PB,LB and HV as preys
+igp_model_PBHV <- function (t, state, parms) {##includes PB, LB as predators HV as preys
   
   with(as.list(c(state, parms)), {
     ##the i is the same for both predators 
@@ -38,7 +38,7 @@ igp_model_PBHV <- function (t, state, parms) {##includes PB, LB as predators, PB
     Frp <- Cp*S*R/(Hp + (1-phiP)*(S*R + (1-S)*Nl))  ##the value of phiP changes according to the model
     Fnp <- Cp*(1-S)*Nl/(Hp + (1-phiP)*(S*R + (1-S)*Nl))  
     ### prey IGP N functional response
-    Frn <- Cn*R/(Hn + (1-phiN)*R)
+    Frn <- Cn*R/(Hn + R)
 
     # z[R, N, P] este es el orden del vector
     dPdt <- Ep*((1-phiP)*(Frp +Fnp)*P + phiP*Ip*P)- mup*P
@@ -50,14 +50,14 @@ igp_model_PBHV <- function (t, state, parms) {##includes PB, LB as predators, PB
 }
 
 
-igp_model_HVPB <- function (t, state, parms) {##includes PB, LB as predators, PB,LB and HV as preys
+igp_model_HVPB <- function (t, state, parms) {##includes HV as predators, PB,LB  as preys
   
   with(as.list(c(state, parms)), {
     ##the i is the same for both predators 
     
     ###predator IGP P functional responses
-    Frp <- Cp*S*R/(Hp + (1-phiP)*(S*R + (1-S)*Nl))  ##the value of phiP changes according to the model
-    Fnp <- Cp*(1-S)*Nl/(Hp + (1-phiP)*(S*R + (1-S)*Nl))  
+    Frp <- Cp*S*R/(Hp + (S*R + (1-S)*Nl))  ##the value of phiP changes according to the model
+    Fnp <- Cp*(1-S)*Nl/(Hp + (S*R + (1-S)*Nl))  
     ### prey IGP N functional response
     Frn <- Cn*R/(Hn + (1-phiN)*R)
     
@@ -73,16 +73,16 @@ igp_model_HVPB <- function (t, state, parms) {##includes PB, LB as predators, PB
 }
 
 
-igp_model_HVHV <- function (t, state, parms) {##includes PB, LB as predators, PB,LB and HV as preys
+igp_model_HVHV <- function (t, state, parms) {##includes HV as predators and preys
   
   with(as.list(c(state, parms)), {
     ##the i is the same for both predators 
     
     ###predator IGP P functional responses
-    Frp <- Cp*S*R/(Hp + (1-phiP)*(S*R + (1-S)*Nl))  ##the value of phiP changes according to the model
-    Fnp <- Cp*(1-S)*Nl/(Hp + (1-phiP)*(S*R + (1-S)*Nl))  
+    Frp <- Cp*S*R/(Hp + (S*R + (1-S)*Nl))  ##the value of phiP changes according to the model
+    Fnp <- Cp*(1-S)*Nl/(Hp + (S*R + (1-S)*Nl))  
     ### prey IGP N functional response
-    Frn <- Cn*R/(Hn + (1-phiN)*R)
+    Frn <- Cn*R/(Hn + R)
     
     
     # z[R, N, P] este es el orden del vector
@@ -96,6 +96,20 @@ igp_model_HVHV <- function (t, state, parms) {##includes PB, LB as predators, PB
   })
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+#parsditoif
 
 igp_model_PBPA <- function (t, state, parms) {##includes PB, LB as predators, PB,LB and HV as preys
   
