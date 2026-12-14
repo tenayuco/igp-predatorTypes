@@ -27,7 +27,7 @@ igpParms <- c(
 
 
 ###3. Then I defined the preferences for the PB cases
-phiVal <- c(phiP_PB = 0.5, phiN_PB = 0.5, phiP_rest = 0, phiN_rest = 0)
+phiVal <- c(phiP_PB = 0.2, phiN_PB = 0.2, phiP_rest = 0, phiN_rest = 0)
 
 ###run it and save it in the local environment 
 igp_combinations <-  IGP_models_lister(igp_parms = igpParms, phi_values = phiVal)  #from ic_functions.R

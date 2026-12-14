@@ -23,13 +23,13 @@ if (chosen_N %in% c("PB", "HV")){
   
 ## note, this is the default value, and it works without this loop, but if for the supll
   
-if (chosen_P %in% c("PB")){
-  chosenParms["phiP"] <- phi_P
-} 
+#if (chosen_P %in% c("PB")){
+#  chosenParms["phiP"] <- phi_P
+#} 
   
-if (chosen_P %in% c("PB")){
-  chosenParms["phiN"] <- phi_N
-} 
+#if (chosen_P %in% c("PB")){
+ # chosenParms["phiN"] <- phi_N
+#} 
   
 
 deBif::bifurcation(chosenModel, chosenInit, chosenParms, resume = TRUE) #this creates myl1BifCurves

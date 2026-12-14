@@ -18,12 +18,17 @@
 
 ## 1. First you chose the parameters you want MANUALLY
 
-chosenP <- "LB" 
-chosenN <- "PA"
+chosenP <- "PB" 
+chosenN <- "HV"
 ipProp <- 0.1  ##or 0.9
 inProp <- 0.1  ## or 0.9
-phiP <- 0
-phiN <-  0
+#phiP <- 0.2
+#phiN <-  0.2
+
+
+#Set the inital conditions used for the rest of the simulations (within the environment)
+#change the phi here
+source("analyses/01.set_initial_condition.R")
 
 
 ##. 2. Then you run the function that will opne a shiny app. In this you can:
@@ -35,10 +40,14 @@ phiN <-  0
 ##.2.5 save the plots if you want, but then close everything
 ##. 3. Before closing chose BifCurves to save the data
 
-debif_function(chosen_P= chosenP, chosen_N = chosenN, ip_prop = ipProp, in_prop = inProp, phi_P = phiP, phi_N = phiN)
+debif_function(chosen_P= chosenP, chosen_N = chosenN, ip_prop = ipProp, in_prop = inProp)
+
+#############run until here and do all the analysis in debif
+
+##then run this to dave you aranal
 
 
-bifDATA <- bifCurves
+bifDATA <- chosenModelBifCurves
 
 output_dir <- paste0("outputs/manualBifurcation/rData_ALL/",paste0(chosenP, ".", chosenN)
 ,"/")
@@ -54,9 +63,9 @@ if (!dir.exists(output_dir)) {
 saveRDS(bifDATA , paste0(output_dir, "/",
                         paste0(chosenP, ".", chosenN), "_bif_K_S_", 
                         "IpProp_" ,ipProp, 
-                        "phiP_", phiP, 
+                        "phiP_", igp_combinations[[paste0(chosenP, ".", chosenN)]]$igp_parms[["phiP"]], 
                         "InProp_" , inProp, 
-                        "phiN_", phiN, ".RData"))
+                        "phiN_", igp_combinations[[paste0(chosenP, ".", chosenN)]]$igp_parms[["phiN"]], ".RData"))
 
 ##4. you will be able to use this data to extract information from it. 
 
