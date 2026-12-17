@@ -18,10 +18,10 @@
 
 ## 1. First you chose the parameters you want MANUALLY
 
-chosenP <- "HV" 
+chosenP <- "LB" 
 chosenN <- "PB"
-ipProp <- 0.1  ##or 0.9
-inProp <- 0.1  ## or 0.9
+#ipProp <- 0.1  ##or 0.9
+#inProp <- 0.9  ## or 0.9
 #phiP <- 0.2
 #phiN <-  0.2
 

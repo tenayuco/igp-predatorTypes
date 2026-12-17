@@ -7,12 +7,14 @@
 
 IGP_models_lister <- function(igp_parms = igpParms, phi_values = phiVal){
 
+
+#here is the max of HV. Im gonna use it both for PB (whos max are larger at phi = 0.1)
 maxIp_HV <- (igp_parms[["mup"]] * (igp_parms[["mp"]] + igp_parms[["mup"]])) /
   (igp_parms[["mp"]] * igp_parms[["Ep"]])
-maxIp_PB <- igp_parms[["mup"]] / (igp_parms[["Ep"]] * phi_values[["phiP_PB"]]) # the 0.5 is phi
-
 maxIn_HV <- (igp_parms[["mun"]] * (igp_parms[["mn"]] + igp_parms[["mun"]])) /
   (igp_parms[["mn"]] * igp_parms[["En"]])
+
+maxIp_PB <- igp_parms[["mup"]] / (igp_parms[["Ep"]] * phi_values[["phiP_PB"]]) # the 0.5 is phi
 maxIn_PB <- igp_parms[["mun"]] / (igp_parms[["En"]] * phi_values[["phiN_PB"]]) # the 0.5 is phi
 
 
