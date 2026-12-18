@@ -30,7 +30,7 @@ chosenN <- "PB"
 #change the phi here
 source("analyses/01.set_initial_condition.R")
 
-
+#DAI
 ##. 2. Then you run the function that will opne a shiny app. In this you can:
 ##2.1 Check some time series
 ##2.2 Use the bifurcation plot. You fix the parameter you want to bifurcate (K for example) and run it for any variable R, N, P. yo
